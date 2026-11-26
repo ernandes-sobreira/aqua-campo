@@ -1570,11 +1570,13 @@
         </div>
       </div>
       <div class="card" style="border:2px solid var(--teal);background:var(--light);">
-        <div class="card-title"><span class="icon">✅</span> Conformidade Etica (CNS 510/2016)</div>
+        <div class="card-title"><span class="icon">✅</span> Ética e proteção de dados</div>
         <div class="check-group">
-          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f_tcle_assinado"><span class="check-label"><strong>TCLE assinado</strong> pelo participante</span></label>
-          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f_audio_autorizado"><span class="check-label"><strong>Audio autorizado</strong> pelo participante</span></label>
-          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f_anonimato_garantido"><span class="check-label"><strong>Anonimato garantido</strong> por codigo de identificacao</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f_tcle_assinado"><span class="check-label"><strong>Consentimento formal obtido</strong> conforme o protocolo aplicável</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f_audio_autorizado"><span class="check-label"><strong>Áudio autorizado especificamente</strong> pelo participante</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f_anonimato_garantido"><span class="check-label"><strong>Identificação por código (pseudonimização)</strong> — não garante anonimato</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f_imagem_autorizada"><span class="check-label"><strong>Imagem autorizada especificamente</strong> pelo participante</span></label>
+          <p style="font-size:13px;line-height:1.6">O checklist não substitui o consentimento formal nem a base legal aplicável. A aprovação ética da pesquisa original não autoriza automaticamente outros usos. Áudios, fotos, localização e relatos podem permitir reidentificação. A instituição responsável deve definir finalidade, acesso restrito, prazo de guarda e descarte seguro. Não registre nomes ou informações desnecessárias.</p>
         </div>
       </div>
       <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px;padding-bottom:40px;">
@@ -1668,6 +1670,7 @@
 
     <div class="export-card">
       <h3>💾 Exportar para JSON</h3>
+      <p><strong>Dados pessoais:</strong> arquivos exportados não são anônimos nem criptografados. Restrinja o acesso, use armazenamento protegido e respeite o prazo de guarda definido pela instituição.</p>
       <p>Arquivo completo com todas as entrevistas, metadados e estrutura de dados. Ideal para backup e importacao em outros sistemas.</p>
       <button class="btn-export" onclick="exportarJSON()">📥 Baixar JSON</button>
     </div>
@@ -2618,6 +2621,8 @@ function salvarEntrevista() {
     showToast('Selecione o tipo de participante (Agricultor, Tecnico ou Representante)!', true);
     return;
   }
+  if (!editingId && currentAudios.length && !document.getElementById('f_audio_autorizado')?.checked) { showToast('Confirme a autorização específica de áudio antes de salvar.', true); return; }
+  if (!editingId && currentFotos.length && !document.getElementById('f_imagem_autorizada')?.checked) { showToast('Confirme a autorização específica de imagem antes de salvar.', true); return; }
   if (!codigo) {
     const nomeId = codigoId[tipo];
     showToast('Preencha o codigo de identificacao (campo "Codigo" no topo do formulario)!', true);
@@ -2651,7 +2656,8 @@ function salvarEntrevista() {
     entrevistador_instituicao: perfil ? perfil.instituicao : '',
     tcle_assinado:       document.getElementById('f_tcle_assinado')?.checked || false,
     audio_autorizado:    document.getElementById('f_audio_autorizado')?.checked || false,
-    anonimato_garantido: document.getElementById('f_anonimato_garantido')?.checked || false,
+    pseudonimizacao_confirmada: document.getElementById('f_anonimato_garantido')?.checked || false,
+    imagem_autorizada: document.getElementById('f_imagem_autorizada')?.checked || false,
     audios: currentAudios.map(a => ({ name: a.name })),
     fotos: currentFotos.map(f => ({ id: f.id, name: f.name })),
     n_fotos: currentFotos.length,
@@ -3572,11 +3578,13 @@ function gerarCabecalho(titulo, total) {
 
 
 function download(filename, content, type) {
+  if (!window.confirm('Atenção: este arquivo pode conter dados pessoais pseudonimizados. A exportação não é criptografada. Confirme que você tem autorização e utilizará armazenamento protegido, acesso restrito e compartilhamento seguro. Continuar?')) return false;
   const blob = new Blob([content], {type});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url; a.download = filename; a.click();
   URL.revokeObjectURL(url);
+  return true;
 }
 
 function recuperarDeBackup() {
