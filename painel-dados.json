@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "municipio": "5106109",
+  "atualizado": "2026-11-24",
+  "cobertura": [
+    "Brumado",
+    "Buriti do Atalho",
+    "Buriti Grande",
+    "Cachoeirinha",
+    "Carrapatinho",
+    "Chapadão",
+    "Coxo",
+    "Cumbarú",
+    "Distrito Faval",
+    "São Manoel do Pari"
+  ],
+  "indicadores": {
+    "pocos": "muito",
+    "corregos": "recorrente",
+    "nascentes": "recorrente",
+    "armazenamento": "muito",
+    "economia": "muito",
+    "cinzas": "recorrente",
+    "chuva": "baixa",
+    "apoio": "muito",
+    "renda": "muito",
+    "reducao": "muito",
+    "insuficiencia": "baixa",
+    "perdas": "muito",
+    "area": "recorrente",
+    "semtrat": "muito",
+    "semanalise": "muito",
+    "mudanca": "baixa"
+  }
+}
