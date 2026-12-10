@@ -5,7 +5,7 @@
 // Versao: 3.0 — Plataforma Nacional
 // =====================================================
 
-const CACHE_NAME = 'aquacampo-v5-bi-livramento';
+const CACHE_NAME = 'aquacampo-v5-bi-livramento-b';
 const CACHE_URLS = [
   './',
   './index.html',
@@ -20,7 +20,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
-        return cache.addAll(['./', './index.html', './manifest.json', './painel-modelo-v2.js'])
+        return cache.addAll(['./', './index.html', './manifest.json', './painel-modelo-v2.js?rev=20261210b'])
           .then(() => {
             cache.addAll(CACHE_URLS.filter(u => u.startsWith('https://'))).catch(() => {});
           });
