@@ -2,8 +2,8 @@
 (function(g){
 "use strict";
 const norm=x=>String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-const key=x=>{const n=norm(x).replace(/[^a-z0-9]+/g," ").trim();return ({"nossa senora do livramento":"nossa senhora do livramento","faval":"distrito faval","sao manuel do pari":"sao manoel do pari","sao manoel do par":"sao manoel do pari","coxos":"coxo"})[n]||n};
-const names=["Brumado","Buriti do Atalho","Buriti Grande","Cachoeirinha","Carrapatinho","Chapadão","Coxo","Cumbarú","Distrito Faval","São Manoel do Pari","Pirizal","Ribeirão dos Cocais"];
+const key=x=>{const n=norm(x).replace(/[^a-z0-9]+/g," ").trim();return ({"nossa senora do livramento":"nossa senhora do livramento","faval":"distrito faval","sao manuel do pari":"sao manoel do pari","sao manoel do par":"sao manoel do pari","coxos":"coxo","lagoinha de cima":"lajinha de cima","lagoinha de baixo":"lajinha de baixo","laginha de cima":"lajinha de cima","laginha de baixo":"lajinha de baixo"})[n]||n};
+const names=["Brumado","Buriti do Atalho","Buriti Grande","Cachoeirinha","Carrapatinho","Chapadão","Coxo","Cumbarú","Distrito Faval","São Manoel do Pari","Pirizal","Ribeirão dos Cocais","Mata Cavalo","Rio dos Peixes","Quilombo","Lajinha de Cima","Lajinha de Baixo","Figueiral","Aguaçu Monjolo","Nossa Senhora da Guia","Tanque Fundo","Aterrado","Capão Redondo","Serragem","Mutuca","Mata Cavalo de Baixo"];
 const catalogue=new Map(names.map(n=>[key(n),n]));
 const Q={};
 function q(id,group,title,field,codes,labels,mode="single",note=""){Q[id]={group,title,field,codes:codes.split("|"),labels:labels.split("|"),mode,note,technical:id.startsWith("te_")}}
@@ -64,7 +64,7 @@ te_acoes:[/captacao|armazenamento/,/conserva|manejo|regener/]
 const bins={age:[[0,40],[40,55],[55,65],[65,150]],area:[[0,10.00001],[10.00001,50.00001],[50.00001,1e10]],residence:[[0,20],[20,40],[40,150]],depth:[[0,60],[60,100],[100,1e6]],flow:[[0,2.00001],[2.00001,1e6]]};
 const pct=(k,n)=>n>=5?Math.round(k/n*1000)/10:null;
 function num(x,area=false){const s=norm(x);const m=s.match(/\d+(?:[.,]\d+)?/);if(!m)return null;return area&&/m2|m²/.test(s)?Number(m[0].replace(/\./g,"").replace(",","."))/10000:Number(m[0].replace(",","."))}
-function calc(id,rows){const x=Q[id];const aliases={perdas:{Sim_Animal:"Sim_Animais"},disponibilidade:{Moderada:"Regular"},avaliacao_politicas:{boa:"bom",muito_boa:"muito_bom"}};const vals=rows.map(r=>aliases[x.field]?.[r[x.field]]??r[x.field]);let valid=[],count=[];
+function calc(id,rows,min=5){const pct=(k,n)=>n>=min?Math.round(k/n*1000)/10:null;const x=Q[id];const aliases={perdas:{Sim_Animal:"Sim_Animais"},disponibilidade:{Moderada:"Regular"},avaliacao_politicas:{boa:"bom",muito_boa:"muito_bom"}};const vals=rows.map(r=>aliases[x.field]?.[r[x.field]]??r[x.field]);let valid=[],count=[];
 if(x.mode==="cross"){valid=rows.filter(r=>["Sim","Nao"].includes(r.reducao_agua)&&["Sim","Nao"].includes(r.agua_suficiente));count=[["Sim","Sim"],["Sim","Nao"],["Nao","Sim"],["Nao","Nao"]].map(([r,s])=>valid.filter(v=>v.reducao_agua===r&&v.agua_suficiente===s).length)}
 else if(x.mode==="multi"||x.mode==="strategies"){valid=vals.filter(v=>Array.isArray(v)&&(v.length||x.mode==="strategies"));count=x.codes.map(c=>valid.filter(v=>c==="NONE"?v.length===0:v.includes(c)).length);if(x.mode==="strategies"){return x.codes.map((c,i)=>{if(["Captacao_chuva","Outras_estrategias"].includes(c)){let rr=rows.filter(r=>Array.isArray(r.estrategias)&&(!Object.hasOwn(r,"pseudonimizacao_confirmada")||r.estrategias.includes(c)));return pct(rr.filter(r=>r.estrategias.includes(c)).length,rr.length)}return pct(count[i],valid.length)})}}
 else if(x.mode==="text"){valid=vals.map(norm).filter(v=>v&&!/^\s*(nao (soube|conseguiu|sabe)|\?+\s*$|nao respondeu)/.test(v));if(id==="interesse"){valid=valid.filter(v=>patterns[id].some(p=>p.test(v)))}count=patterns[id].map(p=>valid.filter(v=>p.test(v)).length)}
@@ -78,5 +78,18 @@ function valid(s){return !!(s&&s.schema===2&&s.municipio==="5106109"&&/^\d{4}-\d
 function clean(s){if(!valid(s))throw Error("Resumo inválido");return {schema:2,municipio:"5106109",atualizado:s.atualizado,cobertura:[...s.cobertura],series:Object.fromEntries(Object.keys(Q).map(k=>[k,[...s.series[k]]]))}}
 const signature=s=>JSON.stringify([s.cobertura.slice().sort(),Object.keys(Q).map(k=>s.series[k])]);
 const presets={"Visão geral":["fontes","usos","reducao","perdas"],"Água":["fontes","usos","suficiencia","cruzamento"],"Saneamento":["tratamento","analise","residuos","destino"],"Produção e renda":["perdas","renda","atividades","area"],"Adaptação":["estrategias","apoio","instituicoes","interesse"],"Percepções":["causas","melhorias","reducao","contaminacao"],"Governança":["te_fatores","te_impactos","te_dificuldades","te_tecnologias"],"Perfil rural":["genero","idade","escolaridade","posse"]};
-g.AquaPainel={names,Q,presets,key,build,valid,clean,signature};
+// Análise restrita ao dispositivo; não é uma versão publicável do snapshot.
+function localCommunity(rows,coms,name){
+ const cm=new Map((coms||[]).map(c=>[String(c.id),c])),dedup=new Map();
+ for(const r of rows||[]){
+  if(!r||r.tipo!=="agricultor"||!r.id||r.tcle_assinado!==true||(r.pseudonimizacao_confirmada??r.anonimato_garantido)!==true)continue;
+  const c=cm.get(String(r.comunidade_id));
+  if(key(r.municipio||c?.municipio)!=="nossa senhora do livramento"||(r.uf&&norm(r.uf)!=="mt"))continue;
+  if(key(c?.nome||r.comunidade_nome||r.localidade)!==key(name))continue;
+  dedup.set(String(r.id),r);
+ }
+ const a=[...dedup.values()];
+ return {count:a.length,series:Object.fromEntries(Object.keys(Q).map(id=>[id,Q[id].technical?Q[id].labels.map(()=>null):calc(id,a,1)]))};
+}
+g.AquaPainel={names,Q,presets,key,build,valid,clean,signature,localCommunity};
 })(typeof window!=="undefined"?window:globalThis);
