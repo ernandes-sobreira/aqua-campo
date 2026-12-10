@@ -12,8 +12,8 @@ corregos:["Córregos","fontes_agua",["Corrego","Rio"],"array"],
 nascentes:["Nascentes","fontes_agua",["Nascentes"],"array"],
 armazenamento:["Caixas elevadas","armazenamento",["Cx_elevada"],"array"],
 economia:["Economia de água / irrigação econômica informada","estrategias",["Irrigacao_economica"],"array"],
-cinzas:["Reaproveitamento de águas cinzas informado","estrategias",["Aguas_cinzas","Reuso"],"array"],
-chuva:["Captação de chuva indicada","estrategias",["Captacao_chuva"],"array"],
+cinzas:["Reúso e/ou águas cinzas informado","estrategias",["Aguas_cinzas","Reuso"],"array"],
+chuva:["Captação de chuva indicada (registros com opção disponível)","estrategias",["Captacao_chuva"],"array"],
 apoio:["Apoio técnico informado (atual ou anterior)","apoio_tecnico",["Sim"],"binary"],
 renda:["Redução de renda relatada","reducao_renda",["Sim"],"binary"],
 reducao:["Redução da disponibilidade de água relatada","reducao_agua",["Sim"],"binary"],
@@ -31,7 +31,7 @@ function build(rows,coms,date){
 const m=new Map((coms||[]).map(c=>[String(c.id),c]));
 const seen=new Map();
 for(const r of rows||[]){
-if(!r||r.tipo!=="agricultor"||r.tcle_assinado!==true||r.anonimato_garantido!==true||!r.id) continue;
+if(!r||r.tipo!=="agricultor"||r.tcle_assinado!==true||(r.pseudonimizacao_confirmada??r.anonimato_garantido)!==true||!r.id) continue;
 const c=m.get(String(r.comunidade_id));
 const mun=key(r.municipio||c?.municipio);
 if(mun!=="nossa senhora do livramento"||norm(r.uf||c?.uf)!=="mt")continue;
@@ -51,6 +51,8 @@ for(const r of a){
 const v=r[field];
 if(type==="array"){
 if(!Array.isArray(v))continue;
+// A opção de captação foi removida do formulário em novembro de 2026.
+if(id==="chuva" && Object.hasOwn(r,"pseudonimizacao_confirmada") && !v.includes("Captacao_chuva"))continue;
 if(!v.length&&field!=="estrategias")continue;
 n++;if(v.some(x=>positives.includes(x)))k++;
 }else{
