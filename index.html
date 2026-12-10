@@ -1841,7 +1841,7 @@
 <!-- TOAST -->
 <div id="toast"></div>
 
-<script src="painel-modelo.js"></script>
+<script src="painel-modelo-v2.js"></script>
 <script>
 // ===== STATE =====
 let entrevistas = [];
@@ -2408,7 +2408,7 @@ function publishAquaSnapshot() {
   try {
     if (!window.AquaPainel) return;
     const result = window.AquaPainel.build(entrevistas, comunidades);
-    localStorage.setItem('aquacampo_public_snapshot_v1', JSON.stringify(result));
+    localStorage.setItem('aquacampo_public_snapshot_v2', JSON.stringify(result));
   } catch(e) { console.warn('Resumo público local indisponível'); }
 }
 
