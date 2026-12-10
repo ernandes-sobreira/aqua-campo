@@ -5,7 +5,7 @@
 // Versao: 3.0 — Plataforma Nacional
 // =====================================================
 
-const CACHE_NAME = 'aquacampo-v3-nacional-q21';
+const CACHE_NAME = 'aquacampo-v4-painel-livramento';
 const CACHE_URLS = [
   './',
   './index.html',
@@ -20,7 +20,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
-        return cache.addAll(['./', './index.html', './manifest.json'])
+        return cache.addAll(['./', './index.html', './manifest.json', './painel-modelo.js'])
           .then(() => {
             cache.addAll(CACHE_URLS.filter(u => u.startsWith('https://'))).catch(() => {});
           });
@@ -46,6 +46,9 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   if (!event.request.url.startsWith('http')) return;
+  // Não intercepte requisições autenticadas, fontes externas ou dados públicos atualizáveis.
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin || url.pathname.endsWith('/painel-dados.json')) return;
 
   const isDocument = event.request.mode === 'navigate' ||
     event.request.destination === 'document' ||
