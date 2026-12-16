@@ -215,7 +215,7 @@ function kpi(){if(!data)return;$("covered").textContent=data.cobertura.length;co
  $("k-reducao-label").textContent="Redução percebida da água";$("k-perdas-label").textContent="Perdas produtivas";$("k-renda-label").textContent="Redução de renda";
  for(const k of ["reducao","perdas","renda"])$("k-"+k+"-sub").textContent=selected?"base local · restrita":"diagnóstico territorial";
  }
- const br=d=>d.split("-").reverse().join("/");const label=selected?(scopeMode==="private"?"BASE LOCAL · CONFIDENCIAL":"Visão coletiva · "+selected):loadedBase?"Base carregada: "+loadedBase.name+" · "+loadedBase.when+" "+br(data.atualizado)+" · "+loadedBase.count+" agricultores de Livramento":"Resumo publicado em "+br(data.atualizado)+" · sem base de origem anexada";
+ const br=d=>d.split("-").reverse().join("/");const label=selected?(scopeMode==="private"?"BASE LOCAL · CONFIDENCIAL":"Visão coletiva · "+selected):loadedBase?"Base carregada: "+loadedBase.name+" · "+loadedBase.when+" "+br(data.atualizado)+" · "+loadedBase.count+" agricultores de Livramento":"Resumo publicado em "+br(data.atualizado)+(data.atualizado==="2026-11-24"?" · conferido com a exportação de 24/11/2026, 23 agricultores":" · sem base de origem anexada");
  $("status").textContent=label;$("status").classList.toggle("scope-private",!!selected&&scopeMode==="private");
 }
 async function load(){if(loadedBase)return;try{const res=await fetch("painel-dados-v2.json?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error();const x=await res.json();if(!M.valid(x))throw Error();data=M.clean(x);kpi();drawCharts();drawMap();drawFofa()}catch(e){$("status").textContent=data?"Sem conexão · última base exibida":"Dados indisponíveis · atualize a página";drawCharts()}}
