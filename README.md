@@ -90,3 +90,23 @@ Para atualizar após mudanças:
 1. Edite os arquivos localmente
 2. No GitHub, clique no arquivo → **Edit** (lápis) → salve
 3. O service worker atualiza automaticamente no próximo acesso com internet
+
+## Painel por município: dados locais, sem publicação
+
+Abra o **Painel por município** pelo app ou por **Abrir JSON / outra cidade** no
+painel público. Confirme a autorização e escolha o backup de entrevistas criado
+em **Exportar → Backup JSON**, ou **Usar dados deste aparelho**. Depois, selecione
+o município e a UF. Este painel não substitui nem republica o diagnóstico
+público de Livramento. Um arquivo de resumo de gráficos não contém entrevistas
+e não pode ser importado nesse painel.
+
+As entrevistas sem autorização/pseudonimização registrada, localização
+incompatível ou município/UF ausentes não entram nos indicadores. A opção para
+registros antigos sem UF requer confirmação expressa e só se aplica quando o
+próprio backup identifica uma única UF para aquele nome de município. Técnicos
+e representantes são contados à parte. Valores usam apenas respostas válidas;
+zero respostas positivas não é o mesmo que nenhum dado válido.
+
+**Vozes do campo** aceita trechos literais conferidos, com autorização e sem
+dados identificáveis, separados por município. Os recortes adicionados no
+painel ficam apenas na sessão atual, sem sincronização nem publicação.
