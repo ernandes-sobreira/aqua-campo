@@ -24,3 +24,10 @@ test('mapa não usa GPS individual e cruzamento exige duas respostas válidas',(
  assert.deepEqual(summarize(g).cross.map(([,x])=>x),[{k:1,n:2},{k:1,n:2},{k:0,n:2},{k:0,n:2}]);
  assert.deepEqual(newestLocal([1],[2,3]),[2,3]);
 });
+
+test('Poconé usa a malha oficial incluída, sem depender da API do IBGE',async()=>{
+ const asset=JSON.parse(fs.readFileSync(new URL('../mt-limites-2025.json',import.meta.url)));
+ const urls=[];const data=await officialMap({name:'POCONE',uf:'MT'},async url=>{urls.push(url);return {ok:true,json:()=>asset}});
+ assert.deepEqual(urls,['mt-limites-2025.json?rev=2025']);assert.equal(asset.municipios['Poconé'].codigo,'5106505');
+ assert.ok(projection(polygons(data)));
+});

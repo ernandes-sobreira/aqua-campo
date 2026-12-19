@@ -2,12 +2,13 @@ const plain = s => String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const OFFICIAL='https://servicodados.ibge.gov.br/api';
 const codes=new Map();
 const shapes=new Map();
+const stateAssets=new Map();
 function memo(map,key,load) {
   if(!map.has(key))map.set(key,Promise.resolve().then(load).catch(e=>{map.delete(key);throw e}));
   return map.get(key);
 }
 async function json(url,request) {
-  const r=await request(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
+  const r=await request(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(16000)});
   if(!r.ok)throw Error('Fonte cartográfica indisponível');
   return r.json();
 }
@@ -17,6 +18,13 @@ export async function officialMap(group,request=fetch){
     return memo(shapes,'local-5106109',()=>json('livramento-limite.geojson',request));
   }
   if(!/^[A-Z]{2}$/.test(group.uf)) throw Error('UF inválida');
+  if(group.uf==='MT'){
+    try{
+      const mt=await memo(stateAssets,'MT',()=>json('mt-limites-2025.json?rev=2025',request));
+      const entry=Object.entries(mt.municipios||{}).find(([name])=>plain(name)===plain(group.name));
+      if(entry?.[1]?.geometry)return {type:'Feature',geometry:entry[1].geometry,properties:{fonte:mt.fonte}};
+    }catch{}
+  }
   const list=await memo(codes,group.uf,()=>json(OFFICIAL+'/v1/localidades/estados/'+group.uf+'/municipios',request));
   const matches=Array.isArray(list)?list.filter(c=>plain(c.nome)===plain(group.name)):[];
   if(matches.length!==1||!/^\d{7}$/.test(String(matches[0].id)))throw Error('Não encontrei esse município no IBGE. Confira a grafia e a UF na coleta.');

@@ -1,4 +1,4 @@
-import {officialMap,polygons,projection,insideMunicipality,communityPoint} from './painel-mapa.mjs?rev=20261219unico';
+import {officialMap,polygons,projection,insideMunicipality,communityPoint} from './painel-mapa.mjs?rev=20261219unico2';
 const tidy = x => typeof x === 'string' ? x.trim().replace(/\s+/g, ' ') : '';
 const key = x => tidy(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const UFS = new Set('AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' '));
@@ -126,12 +126,13 @@ if (typeof document !== 'undefined') {
       polygons:[],mapStatus:'Carregando o limite oficial do município…'};
     sendFrame();
     try{
-      const rings=polygons(await officialMap(group));
+      const official=await officialMap(group);
+      const rings=polygons(official);
       if(id!==mapRequest||!frameData)return;
       if(!rings.length||!projection(rings))throw Error('Limite indisponível');
       for(let i=0;i<all.length;i++)if(insideMunicipality(all[i].gps,rings))frameData.communities[i].gps=all[i].gps;
       frameData.polygons=rings;
-      frameData.mapStatus='Limite municipal IBGE · pontos apenas do cadastro de comunidades';
+      frameData.mapStatus=(official?.properties?.fonte||'Limite municipal IBGE')+' · pontos apenas do cadastro de comunidades';
     }catch(e){if(id!==mapRequest||!frameData)return;frameData.mapStatus='Mapa indisponível. Confira o nome do município, a UF ou a conexão. Os gráficos continuam disponíveis.'}
     sendFrame();
   }
