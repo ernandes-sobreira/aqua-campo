@@ -66,5 +66,10 @@ function localCommunity(rows,coms,name){
  const a=[...dedup.values()];
  return {count:a.length,series:Object.fromEntries(Object.keys(Q).map(id=>[id,calc(id,a,1)]))};
 }
-g.AquaPainel={names,Q,presets,key,build,valid,clean,signature,localCommunity};
+// Only for the local dashboard: no participant records, metadata or technical responses.
+function privateSeries(rows) {
+ const a = (rows||[]).filter(r=>r?.tipo==="agricultor");
+ return Object.fromEntries(Object.keys(Q).map(id=>[id,calc(id,a,1)]));
+}
+g.AquaPainel={names,Q,presets,key,build,valid,clean,signature,localCommunity,privateSeries};
 })(typeof window!=="undefined"?window:globalThis);

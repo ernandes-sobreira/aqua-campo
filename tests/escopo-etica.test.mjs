@@ -42,3 +42,15 @@ test('entrevistas técnicas não alteram o resumo municipal nem reaparecem nos a
   assert.throws(()=>m.clean(old),/Resumo inválido/);
   assert.doesNotMatch(content('painel.html'),/q\.technical|Tema registrado/);
 });
+
+test('private and public dashboards use the same templates without exposing local interviews',()=>{
+  const ctx=vm.createContext({});
+  vm.runInContext(content('painel-modelo-v2.js'),ctx);
+  const m=ctx.AquaPainel;
+  const metrics=m.privateSeries([{tipo:'agricultor',reducao_agua:'Sim',codigo:'ID-DEMO',memo:'TEXTO-DEMO'},{tipo:'tecnico',reducao_agua:'Nao'}]);
+  assert.equal(metrics.reducao[0],100);
+  assert.doesNotMatch(JSON.stringify(metrics),/ID-DEMO|TEXTO-DEMO|te_/);
+  assert.match(content('painel-local.html'),/src="painel\.html\?modo=local/);
+  assert.match(content('painel.html'),/e\.source!==window\.parent/);
+  assert.match(content('painel.html'),/if\(embedded\|\|!data\)return/);
+});
