@@ -13,10 +13,6 @@ async function json(url,request) {
   return r.json();
 }
 export async function officialMap(group,request=fetch){
-  const local=group.uf==='MT'&&plain(group.name)==='nossa senhora do livramento';
-  if(local){
-    return memo(shapes,'local-5106109',()=>json('livramento-limite.geojson',request));
-  }
   if(!/^[A-Z]{2}$/.test(group.uf)) throw Error('UF inválida');
   if(group.uf==='MT'){
     try{

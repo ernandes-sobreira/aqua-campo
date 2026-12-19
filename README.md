@@ -93,11 +93,9 @@ Para atualizar após mudanças:
 
 ## Painel por município: dados locais, sem publicação
 
-Abra o **Painel por município** pelo app ou por **Abrir JSON / outra cidade** no
-painel público. Confirme a autorização e escolha o backup de entrevistas criado
+Abra o **Painel por município** pelo app. Confirme a autorização e escolha o backup de entrevistas criado
 em **Exportar → Backup JSON**, ou **Usar dados deste aparelho**. Depois, selecione
-o município e a UF. Este painel não substitui nem republica o diagnóstico
-público de Livramento. Um arquivo de resumo de gráficos não contém entrevistas
+o município e a UF. Todo município usa o mesmo painel local, sem publicação. Um arquivo de resumo de gráficos não contém entrevistas
 e não pode ser importado nesse painel.
 
 As entrevistas sem autorização/pseudonimização registrada, localização
@@ -130,8 +128,8 @@ somente nessa aba: para reaproveitá-lo em outro momento, mantenha o backup e
 abra-o novamente, ou faça a importação na própria coleta e use a base do
 navegador. O painel não cria uma cópia persistente do backup.
 
-O mapa usa o limite oficial do IBGE (em Livramento, o arquivo já fornecido no
-projeto). Ele só marca coordenadas do cadastro de comunidades, se estiverem
+O mapa usa o limite oficial do IBGE. Para Mato Grosso, a malha está incluída
+no app. Ele só marca coordenadas do cadastro de comunidades, se estiverem
 dentro do município, e ignora coordenadas individuais. Para outras cidades,
 a requisição ao IBGE utiliza exclusivamente a UF e o código oficial público;
 a indisponibilidade do mapa não interrompe os gráficos.

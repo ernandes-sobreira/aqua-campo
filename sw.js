@@ -5,7 +5,7 @@
 // Versao: 3.0 — Plataforma Nacional
 // =====================================================
 
-const CACHE_NAME = 'aquacampo-v11-malha-unificada';
+const CACHE_NAME = 'aquacampo-v12-painel-municipios';
 const CACHE_URLS = [
   './',
   './index.html',
@@ -20,7 +20,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
-        return cache.addAll(['./', './index.html', './manifest.json', './painel-modelo-v2.js?rev=20261219unico2', './painel-local.html', './painel.html?modo=local&rev=20261219unico2', './painel-local.mjs?rev=20261219unico2', './painel-mapa.mjs?rev=20261219unico2', './livramento-limite.geojson', './mt-limites-2025.json?rev=2025'])
+        return cache.addAll(['./', './index.html', './manifest.json', './painel-modelo-v2.js?rev=20261219municipios', './painel-local.html', './painel.html?modo=local&rev=20261219municipios', './painel-local.mjs?rev=20261219municipios', './painel-mapa.mjs?rev=20261219municipios', './mt-limites-2025.json?rev=2025'])
           .then(() => {
             cache.addAll(CACHE_URLS.filter(u => u.startsWith('https://'))).catch(() => {});
           });

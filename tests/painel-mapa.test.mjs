@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {officialMap,polygons,projection,insideMunicipality,communityPoint} from '../painel-mapa.mjs';
 import {newestLocal, readBase,summarize} from '../painel-local.mjs';
-const boundary=JSON.parse(fs.readFileSync(new URL('../livramento-limite.geojson',import.meta.url)));
+const boundary=JSON.parse(fs.readFileSync(new URL('../mt-limites-2025.json',import.meta.url))).municipios.Poconé.geometry;
 test('limite de Livramento é local, válido e recebe o ponto da sede',async()=>{
   const requested=[];
-  const geo=await officialMap({name:'Nossa Senhora do Livramento',uf:'MT'},async (url)=>{requested.push(url);return {ok:true,json:()=>boundary}});
-  assert.deepEqual(requested,['livramento-limite.geojson']);
+  const asset=JSON.parse(fs.readFileSync(new URL('../mt-limites-2025.json',import.meta.url)));
+  const geo=await officialMap({name:'Nossa Senhora do Livramento',uf:'MT'},async (url)=>{requested.push(url);return {ok:true,json:()=>asset}});
+  assert.deepEqual(requested,['mt-limites-2025.json?rev=2025']);
   const multi=polygons(geo);assert.ok(multi.length);
   assert.ok(insideMunicipality([-56.3435,-15.77244],multi));
   const p=projection(multi);assert.match(p.d,/^M/);assert.ok(p.scaleKmPerPixel>0);
@@ -28,6 +29,6 @@ test('mapa não usa GPS individual e cruzamento exige duas respostas válidas',(
 test('Poconé usa a malha oficial incluída, sem depender da API do IBGE',async()=>{
  const asset=JSON.parse(fs.readFileSync(new URL('../mt-limites-2025.json',import.meta.url)));
  const urls=[];const data=await officialMap({name:'POCONE',uf:'MT'},async url=>{urls.push(url);return {ok:true,json:()=>asset}});
- assert.deepEqual(urls,['mt-limites-2025.json?rev=2025']);assert.equal(asset.municipios['Poconé'].codigo,'5106505');
+ assert.deepEqual(urls,[]);assert.equal(asset.municipios['Poconé'].codigo,'5106505');
  assert.ok(projection(polygons(data)));
 });

@@ -1,4 +1,4 @@
-import {officialMap,polygons,projection,insideMunicipality,communityPoint} from './painel-mapa.mjs?rev=20261219unico2';
+import {officialMap,polygons,projection,insideMunicipality,communityPoint} from './painel-mapa.mjs?rev=20261219municipios';
 const tidy = x => typeof x === 'string' ? x.trim().replace(/\s+/g, ' ') : '';
 const key = x => tidy(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const UFS = new Set('AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' '));
