@@ -54,11 +54,6 @@ export function summarize(group) {
     for(const r of rows){const v=canonical(r[field]);if(good.has(v)){k++;n++}else if(bad.has(v))n++}
     return {k,n};
   };
-  const mult = (field, items) => {
-    const options = new Set(items.map(([code])=>canonical(code)));
-    const valid = rows.map(r=>r[field]).filter(r=>Array.isArray(r)&&r.some(v=>options.has(canonical(v)))).map(v=>new Set(v.map(canonical)));
-    return items.map(([code,label])=>({label,k:valid.filter(v=>v.has(canonical(code))).length,n:valid.length}));
-  };
   return {agricultores: a.length, tecnicos: group.rows.filter(x=>x.r.tipo==='tecnico').length,
     representantes:group.rows.filter(x=>x.r.tipo==='representante').length,
     localidades: new Set(a.map(x=>key(x.place)).filter(Boolean)).size,
@@ -68,13 +63,6 @@ export function summarize(group) {
       ['Perdas produtivas relatadas',flag('perdas',['Sim_Cultura','Sim_Animais','Sim_Animal','Sim_Ambos'])],
       ['Redução de renda relatada',flag('reducao_renda')],
       ['Apoio relatado',flag('apoio_tecnico')],
-      ['Análise da água relatada',flag('coleta_analise')],
-      ['Contaminação percebida',flag('contaminacao')]
-    ],
-    charts:[
-      ['Fontes de água',mult('fontes_agua',[['Poco_artesiano','Poço artesiano'],['Poco_caipira','Poço caipira'],['Corrego','Córrego'],['Nascentes','Nascentes'],['Acude','Açude'],['Rio','Rio'],['Cisterna','Cisterna'],['Caminhao-pipa','Caminhão-pipa'],['Vizinho','Vizinho'],['Outro_fonte','Outra fonte']])],
-      ['Finalidade de uso',mult('usos_agua',[['Uso_beber','Beber'],['Uso_banho','Banho'],['Uso_cozinha','Cozinha'],['Uso_animal','Animais'],['Uso_irrig_manual','Irrigação manual'],['Uso_gotejamento','Gotejamento'],['Uso_aspersao','Aspersão']])],
-      ['Tratamento declarado',mult('tratamento_agua',[['Trat_nao','Sem tratamento'],['Trat_decantacao','Decantação'],['Trat_filtracao','Filtração'],['Trat_cloracao','Cloração'],['Trat_outro','Outro tratamento']])]
     ]};
 }
 if (typeof document !== 'undefined') {
@@ -84,7 +72,7 @@ if (typeof document !== 'undefined') {
   let base = null;
   const labels= new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
   const metric = ({k,n})=>n ? labels.format(k/n*100)+'% · '+k+'/'+n : 'Sem resposta válida';
-  function reset(){base=null;savedQuotes.clear();$('territorio').replaceChildren();$('territorio').disabled=true;for(const id of ['resumo','indicadores','graficos','lista-falas'])$(id).replaceChildren();$('controles').hidden=true;$('frase').value='';$('frase-aut').checked=false;$('arquivo').value='';}
+  function reset(){base=null;savedQuotes.clear();$('territorio').replaceChildren();$('territorio').disabled=true;for(const id of ['resumo','indicadores','lista-falas'])$(id).replaceChildren();$('controles').hidden=true;$('frase').value='';$('frase-aut').checked=false;$('arquivo').value='';}
   function renderQuotes(){
     $('lista-falas').replaceChildren();
     const rows=savedQuotes.get($('territorio').value)||[];
@@ -102,8 +90,6 @@ if (typeof document !== 'undefined') {
     $('resumo').textContent=s.agricultores+' agricultores · '+s.tecnicos+' técnicos · '+s.representantes+' representantes · '+s.localidades+' localidades informadas entre os agricultores';
     $('indicadores').replaceChildren();
     for(const [label,stat] of s.cards){const c=el('article',null,'card');c.append(el('h3',label),el('strong',metric(stat)));$('indicadores').append(c)}
-    $('graficos').replaceChildren();
-    for(const [title,stats] of s.charts){const c=el('section',null,'card');c.append(el('h3',title));if(!stats[0]?.n)c.append(el('p','Sem resposta válida.'));else for(const t of stats){const l=el('div',t.label+' · '+metric(t),'barlabel');const m=el('meter');m.min=0;m.max=t.n;m.value=t.k;m.setAttribute('aria-label',t.label);c.append(l,m)}$('graficos').append(c)}
     $('frase').value='';$('frase-aut').checked=false;renderQuotes();
   }
   function activate(payload){

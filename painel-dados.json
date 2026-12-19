@@ -15,10 +15,6 @@
     "São Manoel do Pari"
   ],
   "indicadores": {
-    "pocos": "muito",
-    "corregos": "recorrente",
-    "nascentes": "recorrente",
-    "armazenamento": "muito",
     "economia": "muito",
     "cinzas": "recorrente",
     "chuva": "baixa",
@@ -28,8 +24,6 @@
     "insuficiencia": "baixa",
     "perdas": "muito",
     "area": "recorrente",
-    "semtrat": "muito",
-    "semanalise": "muito",
     "mudanca": "baixa"
   }
 }

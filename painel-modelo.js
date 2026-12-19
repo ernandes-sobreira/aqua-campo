@@ -7,10 +7,6 @@ const key=x=>aliases[norm(x)]||norm(x);
 const names=["Cachoeirinha","Buriti Grande","Cumbarú","Coxo","Brumado","Carrapatinho","Buriti do Atalho","Chapadão","Distrito Faval","São Manoel do Pari","Aguaçu Monjolo","Atoledo","Bela Grama","Quilombo","Cabeceira","Cabocla","Campina de Baixo","Campina de Cima","Campo Alegre de Cima","Cascavel","Chico Leite","Cristal","Espinhalzinho","Lagoa de Baixo","Lagoa de Cima","Limoeiro","Paratudal","Paratudo","Rio dos Peixes","São Gonçalo","Seco","Serragem","Pirizal","Ribeirão dos Cocais","Tatu","Volta do Bananal","Brejal","Campo Alegre de Baixo","Cedral de Baixo","Figueiral","Mangueiral","Mata Cavalo","Mata Cavalo de Cima","Mata Cavalo de Baixo","Capim Verde","Mutuca","Lajinha de Cima","Lajinha de Baixo","Tanque Fundo","Nossa Senhora da Guia","Aterrado","Capão Redondo","Barreiros","Jacaré dos Pretos","Pai André","Cabeceira do Santana","Valo Verde"];
 const lookup=new Map(names.map(n=>[key(n),n]));
 const fields={
-pocos:["Poços artesianos","fontes_agua",["Poco_artesiano"],"array"],
-corregos:["Córregos","fontes_agua",["Corrego","Rio"],"array"],
-nascentes:["Nascentes","fontes_agua",["Nascentes"],"array"],
-armazenamento:["Caixas elevadas","armazenamento",["Cx_elevada"],"array"],
 economia:["Economia de água / irrigação econômica informada","estrategias",["Irrigacao_economica"],"array"],
 cinzas:["Reúso e/ou águas cinzas informado","estrategias",["Aguas_cinzas","Reuso"],"array"],
 chuva:["Captação de chuva indicada (registros com opção disponível)","estrategias",["Captacao_chuva"],"array"],
@@ -20,8 +16,6 @@ reducao:["Redução da disponibilidade de água relatada","reducao_agua",["Sim"]
 insuficiencia:["Água insuficiente no momento do diagnóstico","agua_suficiente",["Nao"],"binary"],
 perdas:["Perdas de cultivos e/ou animais registradas","perdas",["Sim_Cultura","Sim_Animal","Sim_Animais","Sim_Ambos"],"loss"],
 area:["Redução da área cultivada","estrategias",["Reducao_area"],"array"],
-semtrat:["Ausência de tratamento informado","tratamento_agua",["Trat_nao"],"array"],
-semanalise:["Ausência de coleta/análise informada","coleta_analise",["Nao"],"binary"],
 mudanca:["Mudança de culturas","estrategias",["Mudanca_culturas"],"array"]
 };
 const band=(n,k)=>n<5?"indisponivel":k/n>=.75?"muito":k/n>=.5?"recorrente":k/n>=.25?"moderada":"baixa";

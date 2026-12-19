@@ -1029,108 +1029,6 @@
         </div>
       </div>
 
-      <!-- III. ACESSO E USO DA ÁGUA -->
-      <!-- III. ACESSO E USO DA ÁGUA -->
-      <div class="section-header"><div class="section-header-dot" style="background:var(--teal2);"></div><div class="section-header-title">III — Acesso e Uso da Agua</div><div style="margin-left:auto;font-size:10px;color:var(--gray3);font-weight:600;background:var(--gray2);padding:2px 9px;border-radius:99px;">Bloco III</div></div>
-      <div class="card">
-        <div class="form-group">
-          <label class="form-label">11. Quais sao as fontes de agua utilizadas na propriedade?</label>
-          <div class="check-group">
-            <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" value="Rio">🌊 Rio</label>
-            <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" value="Nascentes">🌿 Nascentes</label>
-            <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" value="Corrego">🏞️ Corrego</label>
-            <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" value="Acude">💧 Acude</label>
-            <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" value="Poco_artesiano">🔩 Poco Artesiano</label>
-            <label class="check-item" onclick="toggleCheck(this)" id="opt_poco_caipira"><input type="checkbox" value="Poco_caipira">🪣 Poco caipira</label>
-          </div>
-          <div id="bloco_poco_artesiano" style="display:none;margin-top:8px;background:var(--gray1);border-radius:9px;padding:12px 14px;border:1px solid var(--gray2);">
-            <div style="font-size:12px;color:var(--teal);margin-bottom:8px;font-weight:700;">🔩 Poco Artesiano — detalhes:</div>
-            <div class="form-row">
-              <div class="form-group"><label class="form-label" style="font-size:10px;">Profundidade (m)</label><input class="form-input" id="f_pa_profundidade" placeholder="Ex: 60 m"></div>
-              <div class="form-group"><label class="form-label" style="font-size:10px;">Vazao (m³/h)</label><input class="form-input" id="f_pa_vazao" placeholder="Ex: 2 m³/h"></div>
-            </div>
-          </div>
-          <div id="bloco_poco_caipira" style="display:none;margin-top:8px;background:var(--gray1);border-radius:9px;padding:12px 14px;border:1px solid var(--gray2);">
-            <div style="font-size:12px;color:var(--text2);margin-bottom:8px;font-weight:600;">Poco caipira — detalhes:</div>
-            <div class="check-group" style="flex-direction:row;gap:8px;margin-bottom:8px;">
-              <label class="check-item" onclick="toggleCheck(this,'radio','r_poco_tipo')"><input type="radio" name="r_poco_tipo" value="privado"><span class="check-label">Privado</span></label>
-              <label class="check-item" onclick="toggleCheck(this,'radio','r_poco_tipo')"><input type="radio" name="r_poco_tipo" value="particular"><span class="check-label">Particular</span></label>
-            </div>
-            <input class="form-input" id="f_poco_profundidade" placeholder="Profundidade (m): ______">
-          </div>
-          <label class="check-item" onclick="toggleCheck(this)" style="margin-top:8px;" id="opt_outro_fonte_ag"><input type="checkbox" value="Outro_fonte">➕ Outro</label>
-          <input class="form-input" id="f_outros_fonte" placeholder="Especifique outra fonte..." style="margin-top:7px;display:none;">
-          <textarea class="form-textarea" id="f_fontes_obs" rows="2" placeholder="Observacoes sobre as fontes de agua (localizacao, condicoes, distancia...)" style="margin-top:8px;"></textarea>
-        </div>
-        <div class="form-group">
-          <label class="form-label">12. Possui armazenamento de agua? (pode marcar mais de um)</label>
-          <div class="check-group" style="flex-direction:row;flex-wrap:wrap;gap:8px;">
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Sem_armazen">Nao possui</label>
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Cisterna">🛢️ Cisterna</label>
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Cx_elevada">🏗️ Cx d'agua elevada</label>
-            <label class="check-item" onclick="optCheck(this)" id="opt_outro_armazen"><input type="checkbox" value="Outro_armazen">➕ Outro</label>
-          </div>
-          <input class="form-input" id="f_outro_armazen" placeholder="Especifique outro tipo de armazenamento..." style="margin-top:7px;display:none;">
-        </div>
-        <div class="form-group">
-          <label class="form-label">13. Quais sao as utilizacoes da agua na propriedade?</label>
-          <div class="check-group">
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Uso_beber">🥤 Beber</label>
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Uso_banho">🚿 Banho</label>
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Uso_cozinha">🍳 Cozinha e limpeza</label>
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Uso_animal">🐄 Dessedentacao animal</label>
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Uso_irrig_manual">🪣 Irrigacao manual</label>
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Uso_gotejamento">💦 Irrigacao por gotejamento</label>
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Uso_aspersao">🚿 Irrigacao por aspersao</label>
-          </div>
-          <textarea class="form-textarea" id="f_uso_agua_obs" rows="2" placeholder="Outras utilizacoes ou observacoes..." style="margin-top:8px;"></textarea>
-        </div>
-        <div style="background:#f0fafa;border:1.5px dashed var(--mint);border-radius:10px;padding:14px 16px;">
-          <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;">📌 Memo — Bloco III</div>
-          <textarea class="form-textarea" id="f_memo_iii" rows="2" placeholder="Tom, emocoes, contexto hidrico observado..." style="background:rgba(255,255,255,0.7);border-color:var(--mint);font-size:13px;"></textarea>
-        </div>
-      </div>
-
-      <!-- IV. QUALIDADE DA ÁGUA -->
-      <div class="section-header"><div class="section-header-dot" style="background:#1A6B9A;"></div><div class="section-header-title">IV — Qualidade da Agua</div><div style="margin-left:auto;font-size:10px;color:var(--gray3);font-weight:600;background:var(--gray2);padding:2px 9px;border-radius:99px;">Bloco IV</div></div>
-      <div class="card">
-        <div class="form-group">
-          <label class="form-label">14. E realizado o tratamento da agua coletada?</label>
-          <div class="check-group" style="flex-direction:row;flex-wrap:wrap;gap:8px;">
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Trat_nao">Nao realiza</label>
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Trat_decantacao">🪣 Decantacao</label>
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Trat_filtracao">🔵 Filtracao</label>
-            <label class="check-item" onclick="optCheck(this)"><input type="checkbox" value="Trat_cloracao">💊 Cloracao</label>
-            <label class="check-item" onclick="optCheck(this)" id="opt_trat_outro"><input type="checkbox" value="Trat_outro">➕ Outro</label>
-          </div>
-          <input class="form-input" id="f_trat_outro" placeholder="Especifique outro tratamento..." style="margin-top:7px;display:none;">
-        </div>
-        <div class="form-group">
-          <label class="form-label">15. Sao realizadas coletas de agua para analise?</label>
-          <div class="check-group" style="flex-direction:row;gap:8px;">
-            <label class="check-item" onclick="toggleCheck(this,'radio','r_coleta_analise')"><input type="radio" name="r_coleta_analise" value="Sim"><span class="check-label">Sim</span></label>
-            <label class="check-item" onclick="toggleCheck(this,'radio','r_coleta_analise')"><input type="radio" name="r_coleta_analise" value="Nao"><span class="check-label">Nao</span></label>
-          </div>
-          <div id="bloco_analise_agua" style="display:none;margin-top:10px;background:var(--gray1);border-radius:9px;padding:14px;border:1px solid var(--gray2);">
-            <div class="form-group"><label class="form-label">Qual a periodicidade de coleta?</label><input class="form-input" id="f_periodicidade_coleta" placeholder="Ex: anual, semestral..."></div>
-            <div class="form-group"><label class="form-label">Quais os resultados das analises?</label><textarea class="form-textarea" id="f_result_analise" rows="2" placeholder="Resultados das analises de agua..."></textarea></div>
-            <div class="form-group"><label class="form-label">Quem realiza as analises de agua?</label><input class="form-input" id="f_quem_analisa" placeholder="Ex: EMPAER, laboratorio particular..."></div>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">16. Ja houve problemas de contaminacao da agua?</label>
-          <div class="check-group" style="flex-direction:row;gap:8px;">
-            <label class="check-item" onclick="toggleCheck(this,'radio','r_contaminacao')"><input type="radio" name="r_contaminacao" value="Sim"><span class="check-label">Sim</span></label>
-            <label class="check-item" onclick="toggleCheck(this,'radio','r_contaminacao')"><input type="radio" name="r_contaminacao" value="Nao"><span class="check-label">Nao</span></label>
-          </div>
-          <textarea class="form-textarea" id="f_contaminacao_desc" rows="2" placeholder="Se sim, descreva o problema. Se nao, qual o motivo?" style="margin-top:8px;"></textarea>
-        </div>
-        <div style="background:#e3f2fd;border:1.5px dashed #1A6B9A;border-radius:10px;padding:14px 16px;">
-          <div style="font-size:11px;font-weight:700;color:#1A6B9A;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;">📌 Memo — Bloco IV</div>
-          <textarea class="form-textarea" id="f_memo_iv" rows="2" placeholder="Percepcao sobre qualidade da agua, confianca na fonte..." style="background:rgba(255,255,255,0.7);border-color:#90caf9;font-size:13px;"></textarea>
-        </div>
-      </div>
-
       <!-- V. IMPACTOS DA ESCASSEZ -->
       <div class="section-header"><div class="section-header-dot" style="background:var(--red);"></div><div class="section-header-title">V — Impactos da Escassez Hidrica</div><div style="margin-left:auto;font-size:10px;color:var(--gray3);font-weight:600;background:var(--gray2);padding:2px 9px;border-radius:99px;">Bloco V</div></div>
       <div class="card">
@@ -1431,14 +1329,6 @@
       <!-- BLOCO 6: ASPECTOS AMBIENTAIS E RESÍDUOS -->
       <div class="section-header"><div class="section-header-dot" style="background:#8B4513;"></div><div class="section-header-title">Bloco 6 — Aspectos Ambientais e Residuos</div></div>
       <div class="card">
-        <div class="form-group"><label class="form-label">17a. Na sua avaliacao, o manejo inadequado dos residuos solidos e organicos interfere na qualidade dos recursos hidricos da regiao?</label>
-          <div class="check-group" style="flex-direction:row;flex-wrap:wrap;gap:8px;">
-            <label class="check-item" onclick="toggleCheck(this,'radio','r_te_res_qualidade')"><input type="radio" name="r_te_res_qualidade" value="Sim"><span class="check-label">Sim</span></label>
-            <label class="check-item" onclick="toggleCheck(this,'radio','r_te_res_qualidade')"><input type="radio" name="r_te_res_qualidade" value="Nao"><span class="check-label">Nao</span></label>
-            <label class="check-item" onclick="toggleCheck(this,'radio','r_te_res_qualidade')"><input type="radio" name="r_te_res_qualidade" value="Parcialmente"><span class="check-label">Parcialmente</span></label>
-          </div>
-          <textarea class="form-textarea" id="f_te_res_qualidade_exp" rows="3" placeholder="Explique a relacao entre residuos e qualidade da agua..." style="margin-top:8px;"></textarea>
-        </div>
         <div class="form-group"><label class="form-label">17b. Quais tipos de residuos sao mais comumente mal geridos nas propriedades?</label>
           <div class="check-group">
             <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" value="Emb_agrotox_te">🧴 Embalagens de agrotoxicos</label>
@@ -1449,7 +1339,7 @@
           </div>
           <input class="form-input" id="f_te_res_outro" placeholder="Especifique outros residuos..." style="margin-top:8px;display:none;">
         </div>
-        <div class="form-group"><label class="form-label">18. Que orientacoes tecnicas os agricultores mais necessitam sobre a gestao de residuos para nao contaminar os recursos hidricos?</label><textarea class="form-textarea" id="f_te_orientacoes_res" rows="4" placeholder="Orientacoes tecnicas mais necessarias sobre gestao de residuos..."></textarea></div>
+        <div class="form-group"><label class="form-label">18. Que orientacoes tecnicas os agricultores mais necessitam sobre a gestao de residuos?</label><textarea class="form-textarea" id="f_te_orientacoes_res" rows="4" placeholder="Orientacoes tecnicas mais necessarias sobre gestao de residuos..."></textarea></div>
         <div style="background:#f5f0e8;border:1.5px dashed #8B4513;border-radius:10px;padding:14px 16px;">
           <div style="font-size:11px;font-weight:700;color:#8B4513;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;">📌 Memo — Bloco 6</div>
           <textarea class="form-textarea" id="f_te_memo_6" rows="2" placeholder="Observacoes ambientais de campo, impactos observados..." style="background:rgba(255,255,255,0.7);border-color:#c8a87a;font-size:13px;"></textarea>
@@ -1574,6 +1464,7 @@
       </div>
       <div class="card" style="border:2px solid var(--teal);background:var(--light);">
         <div class="card-title"><span class="icon">✅</span> Ética e proteção de dados</div>
+<p style="font-size:13px">Este app não concede aprovação ética. Antes de entrevistar para pesquisa, siga a avaliação ética aplicável ao seu próprio projeto. Em extensão sem pesquisa, confirme a finalidade, a base legal e os procedimentos da sua instituição. A autorização para coletar não é autorização para publicar.</p>
         <div class="check-group">
           <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f_tcle_assinado"><span class="check-label"><strong>Consentimento formal obtido</strong> conforme o protocolo aplicável</span></label>
           <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f_audio_autorizado"><span class="check-label"><strong>Áudio autorizado especificamente</strong> pelo participante</span></label>
@@ -1842,7 +1733,7 @@
 <!-- TOAST -->
 <div id="toast"></div>
 
-<script src="painel-modelo-v2.js?rev=20261210c"></script>
+<script src="painel-modelo-v2.js?rev=20261219etica"></script>
 <script>
 // ===== STATE =====
 let entrevistas = [];
@@ -2215,19 +2106,9 @@ function preencherFormulario(e) {
     setF('f_ag_tempo_res', e.tempo_res); setF('f_ag_tamanho', e.tamanho_prop);
     setR('r_ag_posse', e.posse_terra); setF('f_ag_atividades', e.atividades);
     setF('f_ag_pessoas', e.num_pessoas);
-    setCB(e.fontes_agua); setF('f_outros_fonte', e.outro_fonte); setF('f_fontes_obs', e.fontes_obs);
-    setF('f_pa_profundidade', e.pa_profundidade); setF('f_pa_vazao', e.pa_vazao);
-    setR('r_poco_tipo', e.poco_tipo); setF('f_poco_profundidade', e.poco_profundidade);
-    setF('f_memo_ii', e.memo_ii); setF('f_memo_iii', e.memo_iii); setF('f_memo_iv', e.memo_iv);
+    setF('f_memo_ii', e.memo_ii);
     setF('f_memo_v', e.memo_v); setF('f_memo_vi', e.memo_vi); setF('f_memo_vii', e.memo_vii);
     setF('f_memo_viii', e.memo_viii);
-    setCB(e.armazenamento); setF('f_outro_armazen', e.outro_armazen);
-    setCB(e.usos_agua); setF('f_uso_agua_obs', e.uso_agua_obs);
-    setCB(e.tratamento_agua); setF('f_trat_outro', e.trat_outro);
-    setR('r_coleta_analise', e.coleta_analise);
-    setF('f_periodicidade_coleta', e.periodicidade_coleta);
-    setF('f_result_analise', e.result_analise); setF('f_quem_analisa', e.quem_analisa);
-    setR('r_contaminacao', e.contaminacao); setF('f_contaminacao_desc', e.contaminacao_desc);
     setR('r_suficiente', e.agua_suficiente); setF('f_suficiente_exp', e.agua_insuf_exp);
     setR('r_reducao_agua', e.reducao_agua); setF('f_reducao_agua_desc', e.reducao_agua_desc);
     setR('r_perdas', e.perdas); setF('f_perdas_desc', e.perdas_desc);
@@ -2257,7 +2138,6 @@ function preencherFormulario(e) {
     setR('r_te_infra', e.infraestrutura); setF('f_te_tecnologias', e.tecnologias);
     setR('r_te_politicas', e.avaliacao_politicas); setCB(e.dificuldades);
     setF('f_te_programas', e.programas);
-    setR('r_te_res_qualidade', e.res_qualidade); setF('f_te_res_qualidade_exp', e.res_qual_exp);
     setCB(e.residuos_mal_geridos); setF('f_te_orientacoes_res', e.orientacoes_res);
     setR('r_te_prog_res', e.prog_res); setF('f_te_prog_res', e.prog_res_desc);
     setF('f_te_acoes_resiliencia', e.acoes_resiliencia); setF('f_te_obs_final', e.obs_final);
@@ -2521,12 +2401,9 @@ function selecionarTipo(tipo) {
 function setupOutrosListeners() {
   // Generic helper: checkbox value -> input id
   const pairs = [
-    ['Outro_fonte',         'f_outros_fonte'],
     ['Outras_estrategias',  'f_outras_estr_ag'],
     ['Outros_residuos',     'f_outros_residuos_ag'],
     ['Outro_destino',       'f_outro_destino_ag'],
-    ['Outro_armazen',       'f_outro_armazen'],
-    ['Trat_outro',          'f_trat_outro'],
     ['Outros_fatores',      'f_te_fator_outro'],
     ['Outros_impactos',     'f_te_imp_outro'],
     ['Outros_praticas_te',  'f_te_prat_outro'],
@@ -2542,32 +2419,6 @@ function setupOutrosListeners() {
       });
     }
   });
-  // Poco Artesiano — profundidade e vazao
-  const cbPA = document.querySelector('input[value="Poco_artesiano"]');
-  const blocoPA = document.getElementById('bloco_poco_artesiano');
-  if (cbPA && blocoPA) {
-    cbPA.addEventListener('change', function() {
-      blocoPA.style.display = this.checked ? 'block' : 'none';
-    });
-  }
-  // Poco caipira detalhes
-  const cbPoco = document.querySelector('input[value="Poco_caipira"]');
-  const blocoPoco = document.getElementById('bloco_poco_caipira');
-  if (cbPoco && blocoPoco) {
-    cbPoco.addEventListener('change', function() {
-      blocoPoco.style.display = this.checked ? 'block' : 'none';
-    });
-  }
-  // Coleta analise agua
-  const radiosAnalise = document.querySelectorAll('[name="r_coleta_analise"]');
-  const blocoAnalise = document.getElementById('bloco_analise_agua');
-  if (blocoAnalise && radiosAnalise.length) {
-    radiosAnalise.forEach(r => {
-      r.addEventListener('change', function() {
-        blocoAnalise.style.display = (this.value === 'Sim') ? 'block' : 'none';
-      });
-    });
-  }
 }
 
 function toggleCheck(el, type, name) {
@@ -2698,42 +2549,10 @@ function salvarEntrevista() {
       atividades:    getF('f_ag_atividades'),
       num_pessoas:   getF('f_ag_pessoas'),
       memo_ii:       getF('f_memo_ii'),
-      // III
-      // Q11 Fontes de água
-      fontes_agua: getCB('#form-agricultor input[type=checkbox]').filter(v =>
-        ['Rio','Nascentes','Corrego','Acude','Poco_artesiano','Poco_caipira','Outro_fonte'].includes(v)),
-      poco_tipo:          getR('r_poco_tipo'),
-      poco_profundidade:  getF('f_poco_profundidade'),
-      outro_fonte:        getF('f_outros_fonte'),
-      fontes_obs:         getF('f_fontes_obs'),
-      pa_profundidade:    getF('f_pa_profundidade'),
-      pa_vazao:           getF('f_pa_vazao'),
-      // Q12 Armazenamento
-      armazenamento: getCB('#form-agricultor input[type=checkbox]').filter(v =>
-        ['Sem_armazen','Cisterna','Cx_elevada','Outro_armazen'].includes(v)),
-      outro_armazen:      getF('f_outro_armazen'),
-      // Q13 Utilizacoes
-      usos_agua: getCB('#form-agricultor input[type=checkbox]').filter(v =>
-        ['Uso_beber','Uso_banho','Uso_cozinha','Uso_animal','Uso_irrig_manual','Uso_gotejamento','Uso_aspersao'].includes(v)),
-      uso_agua_obs:       getF('f_uso_agua_obs'),
-      // Q14 Tratamento (Bloco IV)
-      tratamento_agua: getCB('#form-agricultor input[type=checkbox]').filter(v =>
-        ['Trat_nao','Trat_decantacao','Trat_filtracao','Trat_cloracao','Trat_outro'].includes(v)),
-      trat_outro:         getF('f_trat_outro'),
       agua_suficiente:    getR('r_suficiente'),
       agua_insuf_exp:     getF('f_suficiente_exp'),
       reducao_agua:       getR('r_reducao_agua'),
       reducao_agua_desc:  getF('f_reducao_agua_desc'),
-      memo_iii:           getF('f_memo_iii'),
-      // IV
-      coleta_analise:      getR('r_coleta_analise'),
-      periodicidade_coleta: getF('f_periodicidade_coleta'),
-      result_analise:      getF('f_result_analise'),
-      quem_analisa:        getF('f_quem_analisa'),
-      contaminacao:        getR('r_contaminacao'),
-      contaminacao_desc:   getF('f_contaminacao_desc'),
-      memo_iv:             getF('f_memo_iv'),
-      // V
       perdas:         getR('r_perdas'),
       perdas_desc:    getF('f_perdas_desc'),
       reducao_renda:  getR('r_red_renda'),
@@ -2811,8 +2630,6 @@ function salvarEntrevista() {
       programas:        getF('f_te_programas'),
       memo_b5:          getF('f_te_memo_5'),
       // B6
-      res_qualidade:    getR('r_te_res_qualidade'),
-      res_qual_exp:     getF('f_te_res_qualidade_exp'),
       residuos_mal_geridos: getCB('#form-tecnico input[type=checkbox]').filter(v =>
         ['Emb_agrotox_te','Res_organicos_te','Esterco_dejetos_te','Res_domesticos_te','Outros_res_te'].includes(v)),
       outro_res_te:     getF('f_te_res_outro'),
@@ -2844,7 +2661,9 @@ function salvarEntrevista() {
     };
   }
 
-  const entrevista = { ...base, ...especifico };
+  // Preservar os campos de entrevistas anteriores no backup, mesmo se o roteiro mudou.
+  const anterior = editingId ? entrevistas.find(e => e.id === editingId) : {};
+  const entrevista = { ...anterior, ...base, ...especifico };
 
   if (editingId) {
     const idx = entrevistas.findIndex(e => e.id === editingId);
@@ -2931,7 +2750,7 @@ function limparFormulario() {
     if (el) el.style.display = 'none';
   });
   // Esconder campos "outros"
-  ['f_outros_fonte','f_outros_residuo','f_outro_destino'].forEach(id => {
+  ['f_outros_residuo','f_outro_destino'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.display = 'none';
   });
@@ -3042,7 +2861,6 @@ function openDetalhes(id) {
       <div><span style="color:var(--text2);">🎂 Faixa etaria:</span> <strong>${e.faixa_etaria||'-'}</strong></div>
       <div><span style="color:var(--text2);">✅ TCLE:</span> <strong>${e.tcle_assinado?'Sim':'Nao'}</strong></div>
     </div>
-    ${e.fontes_agua?.length ? `<div style="margin-bottom:10px;font-size:13px;"><strong style="color:var(--teal2);">Fontes de agua:</strong> ${e.fontes_agua.join(', ')}</div>` : ''}
     ${e.impactos_marcados?.length ? `<div style="margin-bottom:10px;font-size:13px;"><strong style="color:var(--orange);">Impactos marcados:</strong> ${e.impactos_marcados.join(', ')}</div>` : ''}
     ${e.relato_impactos ? `<div style="margin-bottom:10px;"><div style="font-size:12px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Relato de impactos</div><div style="font-size:13px;background:var(--light);padding:10px 14px;border-radius:8px;line-height:1.6;">${e.relato_impactos}</div></div>` : ''}
     ${e.obs_b1||e.obs_b2||e.obs_b3||e.obs_b4 ? `<div style="margin-bottom:6px;font-size:12px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-top:14px;">📌 Memos de Campo por Bloco</div>` : ''}
@@ -3096,28 +2914,10 @@ function editarEntrevista(id) {
   preencherFormulario(e);
   // Mostrar blocos condicionais se necessario
   if (e.tipo === 'agricultor') {
-    // Poco caipira
-    if (e.fontes_agua && e.fontes_agua.includes('Poco_caipira')) {
-      const bloco = document.getElementById('bloco_poco_caipira');
-      if (bloco) bloco.style.display = 'block';
-    }
-    // Poco artesiano
-    if (e.fontes_agua && e.fontes_agua.includes('Poco_artesiano')) {
-      const bloco = document.getElementById('bloco_poco_artesiano');
-      if (bloco) bloco.style.display = 'block';
-    }
-    // Coleta analise agua
-    if (e.coleta_analise === 'Sim') {
-      const bloco = document.getElementById('bloco_analise_agua');
-      if (bloco) bloco.style.display = 'block';
-    }
     // Campos "outros"
-    if (e.outro_fonte) { const el = document.getElementById('f_outros_fonte'); if(el) el.style.display = 'block'; }
     if (e.outras_estrategias) { const el = document.getElementById('f_outras_estr_ag'); if(el) el.style.display = 'block'; }
     if (e.outros_residuos) { const el = document.getElementById('f_outros_residuos_ag'); if(el) el.style.display = 'block'; }
     if (e.outro_destino) { const el = document.getElementById('f_outro_destino_ag'); if(el) el.style.display = 'block'; }
-    if (e.trat_outro) { const el = document.getElementById('f_trat_outro'); if(el) el.style.display = 'block'; }
-    if (e.outro_armazen) { const el = document.getElementById('f_outro_armazen'); if(el) el.style.display = 'block'; }
   } else if (e.tipo === 'tecnico') {
     if (e.outro_fator) { const el = document.getElementById('f_te_fator_outro'); if(el) el.style.display = 'block'; }
     if (e.outro_impacto) { const el = document.getElementById('f_te_imp_outro'); if(el) el.style.display = 'block'; }
@@ -3267,13 +3067,11 @@ function exportarJSON() {
 }
 
 function exportarCSV() {
-  // 29 colunas exatas do modelo Excel da pesquisadora
+  // A planilha de trabalho não inclui os campos retirados do roteiro.
   const headers = [
     'Codigo','Data','Comunidade Cadastrada','UF','Entrevistador','Instituicao',
     'Idade (anos)','Genero','Escolaridade','Municipio','Comunidade','Tempo Resid.',
     'Tamanho Prop.(ha)','Posse da terra','Atividades Produtivas','N pessoas',
-    'Fontes Agua','Armazenamento','Utilizacoes Agua',
-    'Tratamento da Agua','Coleta para Analise','Contaminacao da Agua',
     'Agua Suficiente','Reducao Agua','Perdas por escassez','Reducao Renda',
     'Estrategias','Apoio Tecnico Agua',
     'Residuos Gerados','Destinacao','Dificuldades no manejo RS','Conhece o Biogas',
@@ -3299,12 +3097,6 @@ function exportarCSV() {
       cel(e.posse_terra),
       cel(e.atividades),
       cel(e.num_pessoas),
-      cel((e.fontes_agua||[]).join(' | ') + (e.fontes_obs ? ' | Obs: ' + e.fontes_obs : '')),
-      cel((e.armazenamento||[]).join(' | ') + (e.outro_armazen ? ' | ' + e.outro_armazen : '')),
-      cel((e.usos_agua||[]).join(' | ') + (e.uso_agua_obs ? ' | ' + e.uso_agua_obs : '')),
-      cel((e.tratamento_agua||[]).join(' | ') + (e.trat_outro ? ' | ' + e.trat_outro : '')),
-      cel(e.coleta_analise + (e.periodicidade_coleta ? ' | Period.: ' + e.periodicidade_coleta : '') + (e.quem_analisa ? ' | Quem: ' + e.quem_analisa : '') + (e.result_analise ? ' | Result.: ' + e.result_analise : '')),
-      cel(e.contaminacao + (e.contaminacao_desc ? ' — ' + e.contaminacao_desc : '')),
       cel(e.agua_suficiente + (e.agua_insuf_exp ? ' — ' + e.agua_insuf_exp : '')),
       cel(e.reducao_agua + (e.reducao_agua_desc ? ' — ' + e.reducao_agua_desc : '')),
       cel(e.perdas + (e.perdas_desc ? ' — ' + e.perdas_desc : '')),
@@ -3351,26 +3143,6 @@ function gerarBlocoEntrevista(e, i) {
     L.push('[Q09] Atividades produtivas: ' + (e.atividades||'-'));
     L.push('[Q10] Num. pessoas nas atividades: ' + (e.num_pessoas||'-'));
     if (e.memo_ii) L.push('[MEMO II]: ' + e.memo_ii);
-
-    L.push(''); L.push('III - ACESSO E USOS DA AGUA'); L.push(sep);
-    L.push('[Q11] Fontes de agua: ' + ((e.fontes_agua||[]).join(', ')||'-') +
-      (e.pa_profundidade ? ' | PA prof.: ' + e.pa_profundidade : '') +
-      (e.pa_vazao ? ' | Vazao: ' + e.pa_vazao : '') +
-      (e.poco_tipo ? ' | Poco caipira: ' + e.poco_tipo + (e.poco_profundidade ? ', prof.' + e.poco_profundidade : '') : '') +
-      (e.outro_fonte ? ' | Outro: ' + e.outro_fonte : ''));
-    if (e.fontes_obs) L.push('    Obs fontes: ' + e.fontes_obs);
-    L.push('[Q12] Armazenamento: ' + ((e.armazenamento||[]).join(', ')||'-') + (e.outro_armazen ? ' | ' + e.outro_armazen : ''));
-    L.push('[Q13] Utilizacoes da agua: ' + ((e.usos_agua||[]).join(', ')||'-') + (e.uso_agua_obs ? ' | Obs: ' + e.uso_agua_obs : ''));
-    if (e.memo_iii) L.push('[MEMO III - Acesso Agua]: ' + e.memo_iii);
-
-    L.push(''); L.push('IV - QUALIDADE DA AGUA'); L.push(sep);
-    L.push('[Q14] Tratamento da agua: ' + ((e.tratamento_agua||[]).join(', ')||'-') + (e.trat_outro ? ' | ' + e.trat_outro : ''));
-    L.push('[Q15] Coleta para analise: ' + (e.coleta_analise||'-') +
-      (e.periodicidade_coleta ? ' | Period.: ' + e.periodicidade_coleta : '') +
-      (e.quem_analisa ? ' | Quem: ' + e.quem_analisa : ''));
-    if (e.result_analise) L.push('    Resultados: ' + e.result_analise);
-    L.push('[Q16] Problemas de contaminacao: ' + (e.contaminacao||'-') + (e.contaminacao_desc ? ' — ' + e.contaminacao_desc : ''));
-    if (e.memo_iv) L.push('[MEMO IV - Qualidade Agua]: ' + e.memo_iv);
 
     L.push(''); L.push('V - IMPACTOS DA ESCASSEZ HIDRICA'); L.push(sep);
     L.push('[Q17] Agua suficiente: ' + (e.agua_suficiente||'-') + (e.agua_insuf_exp ? ' — ' + e.agua_insuf_exp : ''));
@@ -3437,7 +3209,6 @@ function gerarBlocoEntrevista(e, i) {
     if (e.memo_b5) L.push('[MEMO B5]: ' + e.memo_b5);
 
     L.push(''); L.push('BLOCO 6 - ASPECTOS AMBIENTAIS E RESIDUOS'); L.push(sep);
-    L.push('[Q17a] Residuos interferem na qualidade da agua: ' + (e.res_qualidade||'-') + (e.res_qual_exp ? ' — ' + e.res_qual_exp : ''));
     L.push('[Q17b] Residuos mal geridos: ' + ((e.residuos_mal_geridos||[]).join(', ')||'-'));
     if (e.orientacoes_res) { L.push('[Q18] Orientacoes sobre residuos:'); L.push(e.orientacoes_res); }
     else L.push('[Q18] Orientacoes sobre residuos: -');
@@ -3535,7 +3306,6 @@ function exportarRelatorioResiduos() {
       linhas.push(`[Q23] Dif. manejo: ${e.dif_residuos||'-'}${e.dif_residuos_desc?' — '+e.dif_residuos_desc:''}`);
       linhas.push(`[Q24] Conhece Biogas: ${e.conhece_biogas||'-'}${e.biogas_interesse?' — '+e.biogas_interesse:''}`);
     } else if (e.tipo === 'tecnico') {
-      linhas.push(`[Q17a] Residuos interferem na agua: ${e.res_qualidade||'-'}${e.res_qual_exp?' — '+e.res_qual_exp:''}`);
       linhas.push(`[Q17b] Residuos mal geridos: ${(e.residuos_mal_geridos||[]).join(', ')||'-'}`);
       linhas.push(`[Q18] Orientacoes: ${e.orientacoes_res||'-'}`);
     }
@@ -3553,8 +3323,6 @@ function exportarRelatorioMemos() {
     linhas.push(`--- ENTREVISTA ${i+1}: ${e.codigo} | ${e.tipo} | ${e.municipio||'-'} ---`);
     const memos = [
       e.memo_ii && `[MEMO II - Propriedade]: ${e.memo_ii}`,
-      e.memo_iii && `[MEMO III - Acesso Agua]: ${e.memo_iii}`,
-      e.memo_iv && `[MEMO IV - Qualidade Agua]: ${e.memo_iv}`,
       e.memo_v && `[MEMO V - Impactos]: ${e.memo_v}`,
       e.memo_vi && `[MEMO VI - Estrategias]: ${e.memo_vi}`,
       e.memo_vii && `[MEMO VII - Residuos]: ${e.memo_vii}`,

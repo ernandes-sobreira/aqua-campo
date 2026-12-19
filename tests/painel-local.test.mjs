@@ -26,7 +26,6 @@ test('só registros elegíveis, com cidade e UF consistentes; mantém casas deci
   assert.equal(s.agricultores,3);assert.equal(s.localidades,2);
   assert.deepEqual(s.cards[0][1],{k:1,n:2});
   assert.deepEqual(s.cards[2][1],{k:1,n:2});
-  assert.deepEqual(s.charts[0][1].find(x=>x.label==='Rio'),{label:'Rio',k:1,n:1});
 });
 test('corrige grafia histórica sem unir cidades em estados diferentes',()=>{
   const t=readBase({comunidades:[{id:'c',municipio:'Nossa Senora do Livramento',uf:'MT'}],entrevistas:[row({municipio:'Nossa Senhora do Livramento',comunidade_id:'c'}),row({municipio:'NOSSA SENORA DO LIVRAMENTO',id:'2'})]});

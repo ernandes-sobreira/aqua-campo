@@ -110,3 +110,16 @@ zero respostas positivas não é o mesmo que nenhum dado válido.
 **Vozes do campo** aceita trechos literais conferidos, com autorização e sem
 dados identificáveis, separados por município. Os recortes adicionados no
 painel ficam apenas na sessão atual, sem sincronização nem publicação.
+
+## Escopo das perguntas e uso responsável
+
+O roteiro em uso não coleta os antigos blocos III e IV (fontes/poços,
+armazenamento, usos, tratamento, coleta para análise e contaminação da água),
+nem informação sobre existência de fossa. As análises e resumos públicos não
+usam esses campos. Guardar um backup histórico autorizado não o transforma
+em uma base pública; o backup completo anterior não é apagado pela atualização.
+
+O CEP/UNEMAT, CAAE 94477825.5.0000.5166 e parecer 8.254.180 identificam
+apenas o estudo original de Livramento, conforme a qualificação. O aplicativo
+não possui aprovação ética genérica. Projetos de pesquisa e ações de extensão
+devem avaliar suas próprias obrigações e a permissão para divulgação.

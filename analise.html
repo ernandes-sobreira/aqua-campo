@@ -226,12 +226,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
 
   <!-- ÁGUA -->
   <div class="sec" id="sec-agua">
-    <div class="sec-hdr"><h2>💧 Acesso e Uso da Água</h2><p>Fontes, armazenamento, tratamento, utilizações e percepção de mudanças. OE1 e OE2.</p></div>
+    <div class="sec-hdr"><h2>💧 Disponibilidade de água</h2><p>Suficiência, redução percebida e impactos relatados.</p></div>
     <div class="cgrid">
-      <div class="cc"><div class="cc-hdr"><div><div class="cc-title">Fontes de Água</div><div class="cc-desc">% que utiliza cada fonte (múltipla escolha)</div></div><button class="btn-dl" onclick="dlChart('ch-fontes','fontes_agua')">⬇ Baixar</button></div><div class="cw tall"><canvas id="ch-fontes"></canvas></div><div class="insight" id="ins-fontes"></div></div>
-      <div class="cc"><div class="cc-hdr"><div><div class="cc-title">Armazenamento de Água</div><div class="cc-desc">Tipos de armazenamento presentes</div></div><button class="btn-dl" onclick="dlChart('ch-arm','armazenamento')">⬇ Baixar</button></div><div class="cw"><canvas id="ch-arm"></canvas></div><div class="insight" id="ins-arm"></div></div>
-      <div class="cc"><div class="cc-hdr"><div><div class="cc-title">Tratamento da Água</div><div class="cc-desc">Práticas de tratamento adotadas</div></div><button class="btn-dl" onclick="dlChart('ch-trat','tratamento')">⬇ Baixar</button></div><div class="cw"><canvas id="ch-trat"></canvas></div><div class="insight" id="ins-trat"></div></div>
-      <div class="cc"><div class="cc-hdr"><div><div class="cc-title">Utilizações da Água</div><div class="cc-desc">Finalidades do uso da água na propriedade</div></div><button class="btn-dl" onclick="dlChart('ch-usos','usos_agua')">⬇ Baixar</button></div><div class="cw tall"><canvas id="ch-usos"></canvas></div><div class="insight" id="ins-usos"></div></div>
       <div class="cc" style="grid-column:1/-1"><div class="cc-hdr"><div><div class="cc-title">Suficiência e Redução da Disponibilidade Hídrica</div><div class="cc-desc">Percepção dos participantes sobre quantidade de água disponível</div></div><button class="btn-dl" onclick="dlChart('ch-suf','suficiencia_agua')">⬇ Baixar</button></div><div class="cw"><canvas id="ch-suf"></canvas></div><div class="insight" id="ins-suf"></div></div>
     </div>
   </div>
@@ -568,49 +564,6 @@ function renderAgua(N) {
   const ag = DATA.filter(d => d.tipo === 'agricultor');
   const nAg = ag.length;
 
-  // Fontes
-  const fonteKeys = ['Rio','Nascentes','Corrego','Acude','Poco_artesiano','Poco_caipira','Cisterna','Caminhao-pipa','Vizinho','Outro_fonte'];
-  const fonteLabs = ['Rio','Nascentes','Córrego','Açude','Poço Artesiano','Poço Caipira','Cisterna','Caminhão-pipa','Vizinho','Outro'];
-  const fonteVals = fonteKeys.map(k => cntA(ag,'fontes_agua',k));
-  const fonteFilter = fonteVals.map((v,i)=>({l:fonteLabs[i],v})).filter(x=>x.v>0);
-  if (fonteFilter.length && nAg > 0) {
-    mkBar('ch-fontes', fonteFilter.map(x=>x.l), fonteFilter.map(x=>x.v), P, nAg);
-    const topF = fonteFilter.sort((a,b)=>b.v-a.v)[0];
-    ins('ins-fontes', `<strong>Base: ${nAg} agricultor${nAg!==1?'es':''}.</strong> Fonte mais citada: ${topF.l} (${pct(topF.v,nAg)}%). Cada participante pode indicar múltiplas fontes.`);
-  } else noData('ch-fontes', nAg === 0 ? 'Sem agricultores nos filtros.' : 'Fontes de água não informadas.');
-
-  // Armazenamento
-  const armKeys = ['Cisterna','Cx_elevada','Sem_armazen','Outro_armazen'];
-  const armLabs = ['Cisterna','Caixa d\'água elevada','Sem armazenamento','Outro'];
-  const armVals = armKeys.map(k => cntA(ag,'armazenamento',k));
-  const armFilter = armVals.map((v,i)=>({l:armLabs[i],v})).filter(x=>x.v>0);
-  if (armFilter.length && nAg > 0) {
-    mkDonut('ch-arm', armFilter.map(x=>x.l), armFilter.map(x=>x.v), ['#005F73','#0A9396','#E76F51','#E9C46A']);
-    const semArm = cnt(ag.filter(d=>!d.armazenamento?.length||d.armazenamento.includes('Sem_armazen')),'tipo','agricultor');
-    ins('ins-arm', `Tipos de armazenamento presentes nas propriedades (n=${nAg} agricultores). Pode marcar mais de um tipo.`);
-  } else noData('ch-arm', nAg === 0 ? 'Sem agricultores.' : 'Armazenamento não informado.');
-
-  // Tratamento
-  const tratKeys = ['Trat_decantacao','Trat_filtracao','Trat_cloracao','Trat_outro','Trat_nao'];
-  const tratLabs = ['Decantação','Filtração','Cloração','Outro tratamento','Não realiza'];
-  const tratVals = tratKeys.map(k => cntA(ag,'tratamento_agua',k));
-  const tratFilter = tratVals.map((v,i)=>({l:tratLabs[i],v})).filter(x=>x.v>0);
-  if (tratFilter.length && nAg > 0) {
-    mkDonut('ch-trat', tratFilter.map(x=>x.l), tratFilter.map(x=>x.v), ['#005F73','#0A9396','#94D2BD','#E9C46A','#E76F51']);
-    const semTrat = cntA(ag,'tratamento_agua','Trat_nao');
-    ins('ins-trat', `<strong>${pct(semTrat,nAg)}% não realiza tratamento</strong> da água coletada — dado relevante para avaliação de riscos sanitários e qualidade da água consumida.`,'warn');
-  } else noData('ch-trat', nAg === 0 ? 'Sem agricultores.' : 'Tratamento não informado.');
-
-  // Usos
-  const usoKeys = ['Uso_beber','Uso_banho','Uso_cozinha','Uso_animal','Uso_irrig_manual','Uso_gotejamento','Uso_aspersao'];
-  const usoLabs = ['Beber','Banho','Cozinha/limpeza','Dessedentação animal','Irrigação manual','Gotejamento','Aspersão'];
-  const usoVals = usoKeys.map(k => cntA(ag,'usos_agua',k));
-  const usoFilter = usoVals.map((v,i)=>({l:usoLabs[i],v})).filter(x=>x.v>0);
-  if (usoFilter.length && nAg > 0) {
-    mkBar('ch-usos', usoFilter.map(x=>x.l), usoFilter.map(x=>x.v), P, nAg);
-    ins('ins-usos', `Múltiplos usos da água documentados. Dados relevantes para o Objetivo Específico 1: diagnóstico dos múltiplos usos da água na RMVRCE.`);
-  } else noData('ch-usos', nAg === 0 ? 'Sem agricultores.' : 'Utilizações não informadas.');
-
   // Suficiência + Redução
   const sufSim = cnt(ag,'agua_suficiente','Sim'), sufNao = cnt(ag,'agua_suficiente','Nao');
   const redSim = cnt(ag,'reducao_agua','Sim'), redNao = cnt(ag,'reducao_agua','Nao');
@@ -725,7 +678,7 @@ function renderResiduos(N) {
     const rLabs = ['Restos de cultura','Embalagens agrotóxicos','Resíduos orgânicos','Resíduos animais','Lixo doméstico','Outros'];
     const rVals = rKeys.map(k => cntA(ag,'tipos_residuos',k));
     const rF = rVals.map((v,i)=>({l:rLabs[i],v})).filter(x=>x.v>0);
-    if (rF.length) { mkBar('ch-res', rF.map(x=>x.l), rF.map(x=>x.v), P, nAg); ins('ins-res', `Tipos de resíduos presentes nas propriedades (n=${nAg}). Múltiplas respostas. Embalagens de agrotóxicos representam risco direto de contaminação hídrica.`,'warn'); }
+    if (rF.length) { mkBar('ch-res', rF.map(x=>x.l), rF.map(x=>x.v), P, nAg); ins('ins-res', `Tipos de resíduos presentes nas propriedades (n=${nAg}). Múltiplas respostas.`,'warn'); }
     else noData('ch-res','Resíduos não informados.');
 
     const dKeys = ['Queima','Enterra','Coleta_publica','Devolucao_posto','Compostagem','Reaproveitamento','Outro_destino'];
@@ -984,21 +937,17 @@ function renderSintese(N, muns) {
 
   // OEs
   const oes = [
-    {num:'OE1',title:'Diagnóstico dos múltiplos usos da água',cor:'#005F73',findings:[
-      nAg>0?`${pct(cntA(ag,'usos_agua','Uso_beber'),nAg)}% usam a mesma fonte para consumo humano`:'Sem dados de agricultores',
-      nAg>0?`${pct(cntA(ag,'usos_agua','Uso_animal'),nAg)}% usam para dessedentação animal`:'',
-      nAg>0?`${pct(cntA(ag,'usos_agua','Uso_irrig_manual')+cntA(ag,'usos_agua','Uso_gotejamento')+cntA(ag,'usos_agua','Uso_aspersao'),nAg)}% usam para irrigação (alguma forma)`:'',
+    {num:'OE1',title:'Abrangência do diagnóstico',cor:'#005F73',findings:[
       `${muns.length} município(s) coberto(s) na RMVRCE`,
     ].filter(Boolean)},
     {num:'OE2',title:'Diagnóstico da demanda hídrica',cor:'#1A6B9A',findings:[
       nAg>0?`${pct(cnt(ag,'reducao_agua','Sim'),nAg)}% dos agricultores relatam redução hídrica nos últimos anos`:'Sem dados de agricultores',
       nTe>0?`${pct(cnt(te,'agravamento','Sim'),nTe)}% dos técnicos confirmam agravamento da escassez`:'Sem dados de técnicos',
-      nAg>0?`${pct(cntA(ag,'fontes_agua','Poco_artesiano'),nAg)}% dependem de poço artesiano`:'',
     ].filter(Boolean)},
     {num:'OE3',title:'Impactos socioeconômicos da escassez',cor:'#E76F51',findings:[
       nAg>0?`${pct(ag.filter(d=>d.perdas&&d.perdas!=='Nao').length,nAg)}% sofreram perdas de cultura e/ou animais`:'Sem dados de agricultores',
       nAg>0?`${pct(cnt(ag,'reducao_renda','Sim'),nAg)}% com redução de renda documentada`:'',
-      nAg>0?`${pct(cntA(ag,'destinacao_residuos','Queima'),nAg)}% queimam resíduos — risco de contaminação hídrica`:'',
+      nAg>0?`${pct(cntA(ag,'destinacao_residuos','Queima'),nAg)}% queimam resíduos`:'',
     ].filter(Boolean)},
     {num:'OE4',title:'Alternativas para gestão sustentável',cor:'#2A9D8F',findings:[
       nTe>0?`${pct(cnt(te,'avaliacao_politicas','ruim')+cnt(te,'avaliacao_politicas','muito_ruim'),nTe)}% dos técnicos avaliam negativamente o acesso a políticas`:'Sem dados de técnicos',
