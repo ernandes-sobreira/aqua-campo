@@ -5,7 +5,7 @@
 // Versao: 3.0 — Plataforma Nacional
 // =====================================================
 
-const CACHE_NAME = 'aquacampo-v8-privacidade';
+const CACHE_NAME = 'aquacampo-v9-painel';
 const CACHE_URLS = [
   './',
   './index.html',
@@ -20,7 +20,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
-        return cache.addAll(['./', './index.html', './manifest.json', './painel-modelo-v2.js?rev=20261219privacidade'])
+        return cache.addAll(['./', './index.html', './manifest.json', './painel-modelo-v2.js?rev=20261219privacidade', './painel-local.html', './painel-local.mjs?rev=20261219painel', './painel-mapa.mjs?rev=20261219painel', './livramento-limite.geojson'])
           .then(() => {
             cache.addAll(CACHE_URLS.filter(u => u.startsWith('https://'))).catch(() => {});
           });

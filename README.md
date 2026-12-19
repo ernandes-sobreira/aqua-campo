@@ -123,3 +123,15 @@ O CEP/UNEMAT, CAAE 94477825.5.0000.5166 e parecer 8.254.180 identificam
 apenas o estudo original de Livramento, conforme a qualificação. O aplicativo
 não possui aprovação ética genérica. Projetos de pesquisa e ações de extensão
 devem avaliar suas próprias obrigações e a permissão para divulgação.
+
+O painel municipal consulta o armazenamento da coleta no mesmo navegador
+(inclusive a cópia de segurança do IndexedDB). Um arquivo selecionado é lido
+somente nessa aba: para reaproveitá-lo em outro momento, mantenha o backup e
+abra-o novamente, ou faça a importação na própria coleta e use a base do
+navegador. O painel não cria uma cópia persistente do backup.
+
+O mapa usa o limite oficial do IBGE (em Livramento, o arquivo já fornecido no
+projeto). Ele só marca coordenadas do cadastro de comunidades, se estiverem
+dentro do município, e ignora coordenadas individuais. Para outras cidades,
+a requisição ao IBGE utiliza exclusivamente a UF e o código oficial público;
+a indisponibilidade do mapa não interrompe os gráficos.
