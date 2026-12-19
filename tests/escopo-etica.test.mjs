@@ -26,3 +26,19 @@ test('campos antigos não aparecem no formulário nem nas análises; edição co
   assert.match(publicPage,/8\.254\.180/);
   assert.match(publicPage,/aprovação é do estudo, não do app/);
 });
+
+test('entrevistas técnicas não alteram o resumo municipal nem reaparecem nos arquivos públicos',()=>{
+  const ctx=vm.createContext({});
+  vm.runInContext(content('painel-modelo-v2.js'),ctx);
+  const m=ctx.AquaPainel;
+  const d=JSON.parse(content('painel-dados-v2.json'));
+  assert.equal(m.valid(d),true);
+  assert.ok(Object.keys(d.series).every(k=>!k.startsWith('te_')));
+  const fake=Array.from({length:5},(_,i)=>({id:'test-'+i,tipo:'agricultor',municipio:'Nossa Senhora do Livramento',uf:'MT',tcle_assinado:true,anonimato_garantido:true,comunidade_nome:'Cachoeirinha',reducao_agua:'Sim'}));
+  const tech={...fake[0],tipo:'tecnico',id:'test-technical',agravamento:'Sim',tecnologias:'Cisternas'};
+  assert.equal(JSON.stringify(m.build([...fake,tech],[],'2026-12-19')),JSON.stringify(m.build(fake,[],'2026-12-19')));
+  const old={...d,series:{...d.series,te_agrav:[1,0,0]}};
+  assert.equal(m.valid(old),false);
+  assert.throws(()=>m.clean(old),/Resumo inválido/);
+  assert.doesNotMatch(content('painel.html'),/q\.technical|Tema registrado/);
+});

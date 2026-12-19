@@ -5,7 +5,7 @@
 // Versao: 3.0 — Plataforma Nacional
 // =====================================================
 
-const CACHE_NAME = 'aquacampo-v7-etica';
+const CACHE_NAME = 'aquacampo-v8-privacidade';
 const CACHE_URLS = [
   './',
   './index.html',
@@ -20,7 +20,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
-        return cache.addAll(['./', './index.html', './manifest.json', './painel-modelo-v2.js?rev=20261219etica'])
+        return cache.addAll(['./', './index.html', './manifest.json', './painel-modelo-v2.js?rev=20261219privacidade'])
           .then(() => {
             cache.addAll(CACHE_URLS.filter(u => u.startsWith('https://'))).catch(() => {});
           });
